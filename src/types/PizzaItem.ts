@@ -6,4 +6,5 @@ export interface PizzaItem {
   soldOut: boolean;
   imageUrl: string;
   quantity:number;
+  pizzaId:number;
 }

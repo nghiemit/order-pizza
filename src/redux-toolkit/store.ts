@@ -1,7 +1,9 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import cartReducer from "./features/cartSlice"
+import userReducer from "./features/userSlice"
 const rootReducer = combineReducers({
     carts: cartReducer,
+    user: userReducer
 });
 export const store = configureStore({
     reducer: rootReducer

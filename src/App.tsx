@@ -3,6 +3,9 @@ import './App.css'
 import { Applayout } from './ui/Applayout'
 import { Home } from './ui/Home'
 import { loader, Menu } from './features/menu/Menu'
+import Cart from './features/cart/Cart'
+import CreateOrder from './features/order/CreateOrder'
+import PageOrder,{ orderLoader} from "./features/order/PageOrder";
 function App() {
 
   const router = createBrowserRouter([
@@ -21,8 +24,17 @@ function App() {
           loader:loader
         },
         {
-          element:<h2>cart</h2>,
+          element:(<Cart />),
           path:"cart"
+        },
+         {
+          element:(<CreateOrder />),
+          path:"/order/new"
+        },
+         {
+          element:(<PageOrder />),
+          path:"/order/:orderId",
+          loader:orderLoader
         }
       ]
     }
